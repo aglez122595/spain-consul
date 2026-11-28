@@ -28,16 +28,17 @@ body::before {
 }
 
 .tarjeta {
-  /* Efecto de cristal (Glassmorphism) de alta calidad */
-  background: rgba(255, 255, 255, 0.65); 
-  backdrop-filter: blur(12px); /* Desenfoca la foto detrás de la tarjeta */
-  -webkit-backdrop-filter: blur(12px);
+  /* Un cristal mucho más transparente (30% de blanco) */
+  background: rgba(255, 255, 255, 0.3); 
+  backdrop-filter: blur(10px); /* Desenfoca la foto detrás para que el texto sea legible */
+  -webkit-backdrop-filter: blur(10px);
   
   padding: 45px 35px;
   border-radius: 24px;
+  /* Borde de cristal brillante muy sutil */
   box-shadow: 
-    0 20px 40px rgba(0, 0, 0, 0.2), /* Sombra profunda */
-    inset 0 0 0 1px rgba(255, 255, 255, 0.8); /* Borde de cristal brillante */
+    0 15px 35px rgba(0, 0, 0, 0.1), 
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.6); 
     
   max-width: 520px;
   width: 100%;
@@ -45,6 +46,16 @@ body::before {
   position: relative;
   z-index: 10;
   animation: aparecer 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Para que el texto se lea bien sobre el cristal transparente, le ponemos un poco de sombra blanca */
+.mensaje {
+  color: #222; /* Un gris casi negro para que contraste */
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.7;
+  margin-bottom: 20px;
+  text-shadow: 0px 2px 5px rgba(255, 255, 255, 0.9); /* Sombra blanca para resaltar las letras */
 }
 
 .corazon-principal {
